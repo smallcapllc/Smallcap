@@ -139,6 +139,34 @@ const scheduledPosts: Array<{ slug: string; date: string; title: string }> = [
   },
 ];
 
+test("family tech plan publishes on November 29, 2026", () => {
+  const slug = "family-tech-plan";
+  const beforePublish = new Date("2026-11-29T04:30:00.000Z");
+  const onPublish = new Date("2026-11-29T05:00:00.000Z");
+
+  assert.equal(getPostBySlug(slug, beforePublish), null);
+  assert.equal(
+    getAllPosts(beforePublish).some((post) => post.slug === slug),
+    false,
+  );
+
+  const post = getPostBySlug(slug, onPublish);
+  assert.ok(post);
+  assert.equal(post.date, "2026-11-29");
+  assert.equal(post.slug, slug);
+  assert.equal(post.title, "A One-Page Family Tech Plan for Phones, Games, and AI");
+  assert.equal(/\bTrey\b/.test(post.content), false);
+  assert.match(post.content, /Tre Robinson/);
+  assert.equal(post.content.includes("$2,500"), false);
+  assert.equal(/Implementation Sprint/i.test(post.content), false);
+  assert.match(post.content, /FAMILY TECH PLAN/);
+  assert.match(post.content, /AI is a tool, not a friend/);
+  assert.equal(
+    getAllPosts(onPublish).some((entry) => entry.slug === slug),
+    true,
+  );
+});
+
 test("scheduled posts stay hidden through November 22, 2026 and publish on their date", () => {
   const today = new Date("2026-11-22T16:00:00.000Z");
   const visible = new Set(getAllPosts(today).map((post) => post.slug));
