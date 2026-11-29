@@ -18,6 +18,23 @@ function renderMarkdown(markdown: string): string {
   );
 }
 
+test("family tech plan template is a copyable block with the AAP link", () => {
+  const post = getPostBySlug("family-tech-plan", new Date("2026-11-29T15:00:00.000Z"));
+  assert.ok(post);
+  const html = renderMarkdown(post.content);
+  assert.match(html, /<h2>/);
+  assert.match(html, /<pre><code>[\s\S]*FAMILY TECH PLAN/);
+  assert.match(html, /AI is a tool, not a friend/);
+  assert.match(
+    html,
+    /href="https:\/\/www\.healthychildren\.org\/English\/fmp\/Pages\/MediaPlan\.aspx"/,
+  );
+  const links = [...post.content.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)].map((match) => match[1]);
+  assert.deepEqual(links, [
+    "https://www.healthychildren.org/English/fmp/Pages/MediaPlan.aspx",
+  ]);
+});
+
 test("GFM tables and fenced code render", () => {
   const html = renderMarkdown(
     [
