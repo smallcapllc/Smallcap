@@ -70,7 +70,7 @@ export default function Footer() {
         </div>
         <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-[10px] uppercase tracking-[0.2em] text-text-dim">
-            © 2024 Small Cap Consulting. All rights reserved.
+            © 2026 Small Cap Consulting. All rights reserved.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-[10px] uppercase tracking-[0.2em] text-text-dim hover:text-primary transition-colors">
