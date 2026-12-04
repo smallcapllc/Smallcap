@@ -3,6 +3,10 @@ import { isHoneypot } from "@/lib/leads";
 /** Newsletter name. The page eyebrow, document title, and confirmation all read this. */
 export const newsletterName = "The Owner's Edge, for Founders and Operators";
 
+export function newsletterConfirmation(): string {
+  return `You're on the list for ${newsletterName}.`;
+}
+
 export const newsletterPath = "/newsletter";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

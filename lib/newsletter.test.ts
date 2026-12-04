@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { newsletterFailureMessage, subscribeToNewsletter } from "./brevo";
-import { handleNewsletterSubmit, newsletterName, parseNewsletterEmail } from "./newsletter";
+import { handleNewsletterSubmit, newsletterConfirmation, newsletterName, parseNewsletterEmail } from "./newsletter";
 
 function form(entries: Record<string, string>): FormData {
   const data = new FormData();
@@ -11,6 +11,11 @@ function form(entries: Record<string, string>): FormData {
 
 test("the newsletter name lives in one constant", () => {
   assert.equal(newsletterName, "The Owner's Edge, for Founders and Operators");
+});
+
+test("success confirmation names the list and does not mention the inbox", () => {
+  assert.equal(newsletterConfirmation(), `You're on the list for ${newsletterName}.`);
+  assert.equal(newsletterConfirmation().includes("inbox"), false);
 });
 
 test("a newsletter email is trimmed and lowercased", () => {

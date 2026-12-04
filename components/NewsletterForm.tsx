@@ -3,9 +3,9 @@
 import { useActionState } from "react";
 import { submitNewsletter } from "@/app/actions/newsletter";
 import { controlClass, Field, FormError, Honeypot } from "@/components/FormControls";
-import { newsletterName, type NewsletterFieldErrors } from "@/lib/newsletter";
+import { newsletterConfirmation, type NewsletterFieldErrors } from "@/lib/newsletter";
 
-const CONFIRMATION = `You're in. Watch your inbox for ${newsletterName}.`;
+const CONFIRMATION = newsletterConfirmation();
 
 function describedBy(id: string, error?: string): string | undefined {
   return error ? `${id}-error` : undefined;
