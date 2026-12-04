@@ -33,6 +33,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/newsletter" className="hover:text-primary transition-colors">
+                  Newsletter
+                </Link>
+              </li>
+              <li>
                 <Link href="/#services" className="hover:text-primary transition-colors">
                   Services
                 </Link>
